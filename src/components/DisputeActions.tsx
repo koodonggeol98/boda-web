@@ -23,15 +23,15 @@ export function DisputeActions({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
-  const [note, setNote] = useState<string | null>(null);
+  const [demoNotice, setDemoNotice] = useState<string | null>(null);
 
   async function save() {
     setError(null);
     setSaved(false);
-    setNote(null);
+    setDemoNotice(null);
 
     if (!hasSupabase) {
-      setNote('데모 모드입니다. Supabase 연결 후 저장됩니다.');
+      setDemoNotice('데모 모드입니다. Supabase 연결 후 저장됩니다.');
       return;
     }
 
@@ -80,7 +80,7 @@ export function DisputeActions({
         </button>
       </div>
       {saved ? <p className="mt-2 text-[11px] font-semibold text-ok">저장되었습니다.</p> : null}
-      {note ? <p className="mt-2 text-[11px] font-semibold text-warn">{note}</p> : null}
+      {demoNotice ? <p className="mt-2 text-[11px] font-semibold text-warn">{demoNotice}</p> : null}
       {error ? <p className="mt-2 text-[11px] font-semibold text-danger">{error}</p> : null}
     </div>
   );
