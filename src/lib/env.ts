@@ -15,10 +15,10 @@ export const CRON_SECRET = process.env.CRON_SECRET ?? '';
 
 /** Supabase 프로젝트가 연결되었는지 */
 export const hasSupabase =
-  SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY.split('.').length === 3;
+  SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY.length > 20;
 
 /** 서버 전용(서비스 롤) 키까지 준비되었는지 */
-export const hasServiceRole = hasSupabase && SUPABASE_SERVICE_ROLE_KEY.split('.').length === 3;
+export const hasServiceRole = hasSupabase && SUPABASE_SERVICE_ROLE_KEY.length > 20;
 
 /**
  * DEMO 모드: Supabase 환경변수가 없을 때.
