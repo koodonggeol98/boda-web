@@ -6,18 +6,20 @@ const bodoni = Bodoni_Moda({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
   variable: '--font-bodoni',
-  display: 'swap'
+  display: 'swap',
+  adjustFontFallback: false
 });
 
 const jetbrains = JetBrains_Mono({
   subsets: ['latin'],
   weight: ['400', '500', '700'],
   variable: '--font-mono',
-  display: 'swap'
+  display: 'swap',
+  adjustFontFallback: false
 });
 
 const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? '';
-const siteUrl = configuredSiteUrl.startsWith('http') ? configuredSiteUrl : 'http://localhost:3000';
+const siteUrl = configuredSiteUrl.startsWith('http') ? configuredSiteUrl : 'https://boda-web-alpha.vercel.app';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
