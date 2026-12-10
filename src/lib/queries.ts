@@ -394,7 +394,7 @@ export async function getSignedDocUrls(paths: string[]): Promise<Record<string, 
 
   const result: Record<string, string> = {};
   data.forEach((item) => {
-    if (item.signedUrl) result[item.path] = item.signedUrl;
+    if (item.path && item.signedUrl) result[item.path] = item.signedUrl;
   });
   return result;
 }
